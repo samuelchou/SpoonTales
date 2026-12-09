@@ -20,8 +20,24 @@ MonoBehaviour:
   - eventType: 0
     startTime: 0
     endTime: 10
-    monsterCount: 5
+    monsterCount: 10
+    amaPrefab: {fileID: 0}
+    amaCount: 1
+    amaWalkDuration: 0
+    walkDirection: 2
   - eventType: 0
-    startTime: 40
-    endTime: 50
-    monsterCount: 40
+    startTime: 9.72
+    endTime: 30
+    monsterCount: 30
+    amaPrefab: {fileID: 0}
+    amaCount: 1
+    amaWalkDuration: 0
+    walkDirection: 2
+  - eventType: 0
+    startTime: 30
+    endTime: 60
+    monsterCount: 50
+    amaPrefab: {fileID: 0}
+    amaCount: 1
+    amaWalkDuration: 0
+    walkDirection: 2
