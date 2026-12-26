@@ -6,14 +6,21 @@
 
 | 規格書項目 | 實作位置 |
 | --- | --- |
-| MainMenu Scene | `Assets/Scenes/MainMenu.unity`（Canvas 內含 MainMenuPanel / LevelSelectPanel / DifficultySelectPanel，同時間只顯示一個） |
+| MainMenu Scene | `Assets/Scenes/MainMenu.unity`（Canvas 內含 MainMenuPanel / ChallengeSetupPanel，同時間只顯示一個） |
 | LevelData | `Assets/Scripts/System/LevelData.cs`（ScriptableObject），資產放在 `Assets/Data/Levels/` |
 | DifficultyData | `Assets/Scripts/System/DifficultyData.cs`（ScriptableObject），資產放在 `Assets/Data/Difficulties/`（Easy / Normal / Hard） |
 | GameSessionManager | `Assets/Scripts/System/GameSessionManager.cs`，`DontDestroyOnLoad`，掛在 MainMenu 場景裡 |
 | SceneLoader | `Assets/Scripts/System/SceneLoader.cs`，薄包裝 `SceneManager.LoadScene` |
-| MainMenuUI / LevelSelectUI / DifficultySelectUI | `Assets/Scripts/UI/` |
+| MainMenuUI / ChallengeSetupUI / DifficultyOptionUI | `Assets/Scripts/UI/`（跟規格書不同，見下方「主選單流程」） |
 | Ready → Countdown → Playing → GameOver 狀態機 | 併入 `RoundManager.cs`（沒有另外拆 `GameplayHUD.cs`，因為狀態機跟計分/計時本來就緊密相關，拆開反而要多傳一堆參照） |
 | GameOverUI | `Assets/Scripts/UI/GameOverUI.cs`，Panel 掛在 Level01 Canvas 底下 |
+
+## 主選單流程（取代規格書 7.2～7.6 與第 8、9 章的分頁做法）
+
+- 主選單只有「開始挑戰」與「退出」。
+- 「開始挑戰」打開 ChallengeSetupPanel：同一頁選關卡、選難度，再按「開始！」載入關卡。「返回」或 Esc 回主選單，選擇會保留。
+- 難度按鈕下方的命數、得分倍率由 `DifficultyData` 產生，調整數值後畫面會自動更新。
+- 圖片在 `Assets/Sprites/UI/Menu/`，原始檔（codeart2d SVG 與產生腳本）在 `Documents/art/menu-ui/source/`。
 
 ## 難度如何套用（對應規格書「難度是設定，不是 Scene」）
 
@@ -27,6 +34,29 @@
 數值目前是：Easy（0.7 / 1.3 / 0.8）、Normal（1.0 / 1.0 / 1.0，等同原本基準）、Hard（1.4 / 0.75 / 1.2）。純粹是先抓一組「感覺合理」的初版數字，之後試玩再調整 `Assets/Data/Difficulties/*.asset` 裡的數值即可，不用改程式。
 
 如果直接開啟 `Level01_MonsterShoot.unity` 測試（沒有經過 MainMenu），`GameSessionManager.Instance` 會是 `null`，`RoundManager` 會自動 fallback 成原本的基準值，關卡本身仍然可以獨立開發測試。
+
+## 關卡（Stage）架構
+
+每個關卡由三份資料組成：
+
+| 資料 | 內容 | 位置 |
+| --- | --- | --- |
+| `LevelData` | 選關畫面用：標題、說明、縮圖、要載入的 Scene、是否開放 | `Assets/Data/Levels/` |
+| `StageData` | 玩法：怪物清單、關卡進程 | `Assets/Data/Stages/` |
+| Stage prefab | 場景：共用物件 + 該關的環境 | `Assets/Prefabs/Stage/` |
+
+- `Stage Base.prefab` 放所有關卡共用的物件：燈光、Camera Rig、RoundManager、StageManager、Kill Zone、Lane Markers、HUD Canvas、EventSystem。改這裡，所有關卡一起生效。
+- `Stage 00.prefab`、`Stage 01.prefab` 是它的 Prefab Variant，只放該關不同的部分：`Environment` 底下的場景環境、`StageData`、是否 `invincible`、怪物入場深度等。
+- `Level00_BlackOnly.unity`、`Level01_MonsterShoot.unity` 裡面各只有一個 Stage prefab，要改關卡請改 prefab，不要在 Scene 裡加 override。
+- 挑戰準備頁依 `Assets/Data/StageCatalog.asset` 的順序生成卡片（`Assets/Prefabs/UI/Stage Card.prefab`），第一筆是 STAGE 0。卡片超出畫面會左右捲動；`isUnlocked` 取消勾選會顯示封條，不能選。
+
+### 新增一個關卡
+
+1. 對 `Stage Base` 按右鍵 > Create > Prefab Variant，在 `Environment` 底下放環境 prefab。
+2. 建立 `StageData`，指定給 variant 裡的 StageManager。
+3. 建立新的 Scene，只放這個 variant，並加進 Build Settings。
+4. 建立 `LevelData`（Level02 已有一份 COMING SOON 的可以直接改），填標題、說明、縮圖（16:9）、Scene 名稱，勾選 `isUnlocked`，加進 `StageCatalog`。
+5. 跑 EditMode 測試，`StageSetupTests` 會檢查有沒有漏接的欄位。
 
 ## 踩到的兩個 Unity 陷阱
 
@@ -44,6 +74,5 @@
 
 ## 尚未實作 / 之後可以做的
 
-- LevelSelectPanel 目前只有 Level01 一顆按鈕（規格書允許，未來關卡直接照 `LevelData` 的模式加資產 + 加按鈕即可，不用改架構）。
 - GameOver 面板目前是純色半透明底 + 文字，之後套 RPG UI 美術包（`Assets/RPG and MMO UI 5/`）可以直接換皮。
 - 難度數值都還沒經過真人試玩調整，是「先抓感覺合理」的初版。

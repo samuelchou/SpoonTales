@@ -44,10 +44,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ab896ba2936514db383cfb616d586e0a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StageManager
-  stageData: {fileID: 11400000, guid: 57ec2dd194fa462bad0ff9d486d5e478, type: 2}
+  stageData: {fileID: 0}
   sideSpawnX: 23
   sideSpawnZ: 14
   farSpawnZ: 30
   monsterScale: 2
   sideEntryDuration: 0.5
   farEntryDuration: 0.8
+  amaLeftDoor: {fileID: 0}
+  amaLeftDoorPosition: {x: -7.9, y: 3.5, z: 3.6}
+  amaRightDoor: {fileID: 0}
+  amaRightDoorPosition: {x: 7.9, y: 3.5, z: 3.6}

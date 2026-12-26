@@ -16,4 +16,5 @@ MonoBehaviour:
   levelName: Monster Shoot
   sceneName: Level01_MonsterShoot
   description: "\u4F9D\u7167\u7403\u7684\u984F\u8272\u8207\u6B63\u78BA\u6642\u6A5F\u6D88\u6EC5\u9760\u8FD1\u7684\u602A\u7269\u3002"
+  thumbnail: {fileID: 21300000, guid: dd5c8bdaa73d421409f8adbaca48e866, type: 3}
   isUnlocked: 1

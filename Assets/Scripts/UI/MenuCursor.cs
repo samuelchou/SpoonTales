@@ -26,6 +26,12 @@ public class MenuCursor : MonoBehaviour
             searchRoot = canvas != null ? canvas.rootCanvas.transform : transform.parent;
         }
 
+        RefreshButtons();
+    }
+
+    // 重新收集 searchRoot 底下的按鈕；執行時才生成按鈕的畫面（例如選關卡片）生成後要呼叫一次。
+    public void RefreshButtons()
+    {
         buttons = searchRoot.GetComponentsInChildren<Button>(true);
         foreach (Button button in buttons)
         {
