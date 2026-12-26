@@ -221,12 +221,8 @@ def rail():
         s+=r(74,y-3,3,6,'g3')+r(74,y-3,3,1,'g6')+r(74,y+2,3,1,'g1')
         s+=p(f'M160 {y-1.9}L212 {y-1.5}Q215 {y} 212 {y+1.5}L160 {y+1.9}Z','w4')+r(160,y-2,52,1,'w5')+r(157,y-2,3,4,'g3')+r(157,y-2,3,1,'g6')+''.join(r(x,y,2,1,'w2') for x in(172,184,196))
     return 217,19,s
-def cursor():
-    d='M1 5H8V3H9V1H19V3H12V5H19V7H12V9H19V11H9V9H8V7H1Z'
-    return 21,12,o(d,'s4','ink')+r(1,5,8,1,'s6')+r(1,6,8,1,'s2')+''.join(r(12,y,7,1,'s6')+r(12,y+1,7,1,'s2') for y in(1,5,9))+r(9,1,3,1,'s6')+r(9,10,3,1,'s2')+r(1,5,3,2,'g3')
 if __name__=='__main__':
     os.makedirs('specs',exist_ok=True);json.dump({'colors':C},open('specs/palette.json','w'),indent=1)
-    A={'spoon-tales-logo':logo()};A.update({f'tableware-{k}':f() for k,f in I.items()})
-    A.update({'rack-left':rack(('fork','chopsticks','straw')),'rack-right':rack(('ladle','skimmer','cleaver')),'chopstick-rail':rail(),'cursor-fork':cursor()})
+    A={'spoon-tales-logo':logo(),'rack-left':rack(('fork','chopsticks','straw')),'rack-right':rack(('ladle','skimmer','cleaver'))}
     st='<style>'+''.join(f'.line-{k}{{fill:{C[k]};stroke:{C[k]};stroke-width:2;stroke-linejoin:round}}' for k in('ink','s0','red0'))+'</style>'
     for n,(w,h,s) in A.items(): open(f'specs/{n}.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" shape-rendering="crispEdges">{st}{s}</svg>')
