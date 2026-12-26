@@ -4,7 +4,8 @@ using UnityEngine;
 using UnityEngine.Events;
 using TriInspector;
 
-// Author : Gazza Liu <gazzaliu@unizzagames.com>
+// Author : GazTriInspectorza Liu <gazzaliu@unizzagames.com>
+// 需要套件 : LeanTween, TriInspector
 
 /// <summary>
 /// 通用 Transform 動畫元件: 掛在任意物件上, 依設定讓該物件位移 / 旋轉 / 縮放至指定目標
