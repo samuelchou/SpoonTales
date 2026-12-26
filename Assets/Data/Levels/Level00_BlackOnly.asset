@@ -15,5 +15,6 @@ MonoBehaviour:
   levelId: Level00
   levelName: Black Only
   sceneName: Level00_BlackOnly
-  description: "Simple level: only black monsters appear."
+  description: "\u5165\u9580\u95DC\u5361\uFF1A\u53EA\u6703\u51FA\u73FE\u9ED1\u8272\u602A\u7269\uFF0C\u6F0F\u63A5\u4E5F\u4E0D\u6703\u6263\u547D\u3002"
+  thumbnail: {fileID: 21300000, guid: 30416d6b698a42342896d4aedf4af174, type: 3}
   isUnlocked: 1

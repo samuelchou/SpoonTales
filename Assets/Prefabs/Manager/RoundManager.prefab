@@ -50,6 +50,6 @@ MonoBehaviour:
   statusText: {fileID: 0}
   gameOverUI: {fileID: 0}
   pauseMenuUI: {fileID: 0}
-  invincible: 1
+  invincible: 0
   readyDuration: 1.2
   countdownStepDuration: 0.8
