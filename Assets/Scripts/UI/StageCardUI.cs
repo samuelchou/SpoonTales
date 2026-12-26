@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.UI;
 
-// 選關畫面上的一張關卡卡片：縮圖、編號、標題、說明。由 LevelSelectUI 依 StageCatalog 生成。
+// 挑戰準備頁上的一張關卡卡片：縮圖、編號、標題、說明。由 ChallengeSetupUI 依 StageCatalog 生成。
 public class StageCardUI : MonoBehaviour
 {
     [SerializeField] private Button button;

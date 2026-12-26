@@ -1,0 +1,195 @@
+{
+  "schema": "codeart2d.codeart_meta.v1",
+  "art_source": "code",
+  "placeholder": false,
+  "disclosure": "code-drawn, no image model",
+  "generator": "svg_render.py",
+  "spec_sha256": "fd4a8909ece4174a6f463783201d1f0580d4624230d0a5b6f920ba1da1bcb785",
+  "renderer": {
+    "backend": "resvg_py",
+    "name": "resvg-py",
+    "version": "0.5.0",
+    "engine": "resvg 0.48.1",
+    "zoom": 1,
+    "size": [
+      44,
+      97
+    ]
+  },
+  "palette": {
+    "colors": {
+      "ink": "#1b0e08",
+      "s0": "#1f222b",
+      "s1": "#4a5362",
+      "s2": "#75818f",
+      "s3": "#a3afba",
+      "s4": "#ccd6dc",
+      "s5": "#eef4f5",
+      "s6": "#ffffff",
+      "red0": "#4a120c",
+      "red1": "#6f1a14",
+      "red2": "#98281f",
+      "red3": "#b8382b",
+      "red4": "#d2543a",
+      "g0": "#6b4216",
+      "g1": "#9c6a22",
+      "g2": "#cf9434",
+      "g3": "#ecb948",
+      "g4": "#f9d76e",
+      "g5": "#ffefae",
+      "g6": "#fffbe6",
+      "w0": "#2e1a0e",
+      "w1": "#4a2d18",
+      "w2": "#643f22",
+      "w3": "#80532d",
+      "w4": "#a06c3b",
+      "w5": "#c48d53",
+      "t0": "#5e2416",
+      "t1": "#8c3a22",
+      "t2": "#b85433",
+      "t3": "#d8714a",
+      "t4": "#f0986c",
+      "c1": "#a89c88",
+      "c2": "#cdc2ad",
+      "c3": "#ebe3d1",
+      "c4": "#fbf8ee",
+      "p0": "#a63f66",
+      "p1": "#e2708f",
+      "p2": "#f7a3b8",
+      "b0": "#173a86",
+      "b1": "#2c5fd0",
+      "b2": "#6a9bff",
+      "k0": "#15161d",
+      "k1": "#33353f",
+      "k2": "#666a78",
+      "jade": "#2f8f7b",
+      "seal": "#b3261c",
+      "y1": "#d0a132",
+      "y2": "#f2cd55",
+      "y3": "#ffe89a"
+    },
+    "variants": {}
+  },
+  "outputs": [
+    {
+      "path": "base/tableware-cleaver.svg",
+      "sha256": "7679d2a8c80341f1dacbec95641435918ad399f4c32c3d545a0fc11b080cc0dc",
+      "bytes": 7520
+    },
+    {
+      "path": "base/tableware-cleaver.png",
+      "sha256": "1e38daf31764c34550dfa3ea57254457ec8738035bb5ecb30a2aa59d7db4493e",
+      "bytes": 1231
+    },
+    {
+      "path": "base/tableware-cleaver@4x.png",
+      "sha256": "e7153bc1f5bd64a7652bdbff16733f458d05d80cf5ad7d608d8f558f8417579f",
+      "bytes": 2179
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "method": "svg_render.py render: every variant's compiled SVG passed codeart_core.lint_portable_svg (pixel profile) before rasterizing; every 1x PNG was read back and measured with codeart_core.qa_pixels (alpha census, exact palette lookup), and the @Nx copies are integer nearest upscales of it",
+    "notProven": [
+      "Appearance, readability and appeal; look at the PNGs at game size.",
+      "Agreement with other renderers on this machine; run svg_render.py doctor (renders are bit-exact only for the recorded renderer version).",
+      "That the art matches the brief and the intent of the SVG."
+    ],
+    "checks": [
+      {
+        "id": "lint",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0,
+        "profile": "pixel"
+      },
+      {
+        "id": "partial_alpha",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "off_palette",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      }
+    ],
+    "inputs": [
+      {
+        "path": "../../specs/tableware-cleaver.svg",
+        "sha256": "fd4a8909ece4174a6f463783201d1f0580d4624230d0a5b6f920ba1da1bcb785",
+        "bytes": 6927
+      },
+      {
+        "path": "../../specs/palette.json",
+        "sha256": "df47a5de390ca3981ea0a6cf3204b65a48b80c1f2242bf1df5a2ed3d0bcf1ce2",
+        "bytes": 1016
+      }
+    ],
+    "outputs": [
+      {
+        "path": "base/tableware-cleaver.svg",
+        "sha256": "7679d2a8c80341f1dacbec95641435918ad399f4c32c3d545a0fc11b080cc0dc",
+        "bytes": 7520
+      },
+      {
+        "path": "base/tableware-cleaver.png",
+        "sha256": "1e38daf31764c34550dfa3ea57254457ec8738035bb5ecb30a2aa59d7db4493e",
+        "bytes": 1231
+      },
+      {
+        "path": "base/tableware-cleaver@4x.png",
+        "sha256": "e7153bc1f5bd64a7652bdbff16733f458d05d80cf5ad7d608d8f558f8417579f",
+        "bytes": 2179
+      }
+    ],
+    "tool": {
+      "name": "svg_render.py render",
+      "version": "1.0.2"
+    }
+  },
+  "svg": {
+    "mode": "crisp",
+    "profile": "pixel",
+    "zoom": 4,
+    "canvas": [
+      44,
+      97
+    ],
+    "anchor_px": null,
+    "palette_source": "file",
+    "variants": {
+      "base": "base"
+    },
+    "images": [
+      {
+        "variant": "base",
+        "file": "base/tableware-cleaver.png",
+        "scale": 1,
+        "size": [
+          44,
+          97
+        ],
+        "anchor_px": null,
+        "visible": 2543,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 24
+      },
+      {
+        "variant": "base",
+        "file": "base/tableware-cleaver@4x.png",
+        "scale": 4,
+        "size": [
+          176,
+          388
+        ],
+        "anchor_px": null,
+        "from": "base/tableware-cleaver.png",
+        "method": "integer nearest"
+      }
+    ]
+  }
+}
